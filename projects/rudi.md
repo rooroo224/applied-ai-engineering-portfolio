@@ -1,23 +1,67 @@
-# RUDI – Robotic infrastructure inspection
+# RUDI — Robotic infrastructure inspection
 
-## Research problem
+[← Portfolio](../README.md) · [AutoDetect](autodetect.md) · [Smartphone Road Geometry](smartphone-road-geometry.md)
 
-Manual infrastructure inspections can be labor-intensive and provide only sparse measurements. The RUDI research investigates whether a mobile sensing system can estimate roadside drainage geometry and support engineering assessments while flagging insufficient observations.
+**Applied AI · Multisensor fusion · Scientific software · Measurement reliability**
 
-## Technical work
+Manual roadside drainage inspection is labor-intensive and provides limited spatial coverage. RUDI investigates robotic sensing and quantitative inspection to support infrastructure maintenance decisions.
 
-My work includes integrating real sensor streams, developing data-processing and geometric-analysis pipelines, working with semantic segmentation and evaluating measurements against reference observations. The research combines ROS 2, LiDAR, cameras, GNSS and inertial sensing. Relevant engineering outputs include cross-sectional geometry, obstruction-related measurements and slope assessment. The full workflow includes separate acquisition, processing and evaluation stages.
+> **Public project overview:** this page describes my engineering contribution at a high level. The complete institutional research implementation and unpublished experiments remain private. All numerical plots labelled synthetic are independent portfolio examples, not measured RUDI results.
+
+## Real research context
+
+The completed mFUND project (08/2024–01/2026) is publicly documented by Germany's Federal Ministry of Transport. The official page includes an ISAC photograph of the mobile inspection robot and a description of its LiDAR/camera workflow.
+
+**[View the official project description and robot photograph](https://www.bmv.de/SharedDocs/DE/Artikel/mFUND/Projekte/rudi.html)**  
+[Published dataset catalogue entry — Automated Roadside Drainage Ditch Inspection Indicators](https://data.gov.de/suche/daten/automated-roadside-drainage-ditch-inspection-indicators-rwth-aachen)
+
+The research uses a mobile platform equipped with LiDAR, cameras, GNSS and inertial sensing. My work includes sensor integration, Python/ROS 2 data processing, semantic segmentation, geometric measurement, quality screening and quantitative evaluation. The project is collaborative; this portfolio describes my contribution rather than claiming sole ownership of institutional work.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    L[LiDAR point clouds] --> A[Acquisition and alignment]
+    C[Camera observations] --> A
+    G[GNSS / IMU] --> A
+    A --> P[Perception and geometric processing]
+    P --> Q{Measurement quality checks}
+    Q -->|Supported| R[Geometry and inspection indicators]
+    Q -->|Insufficient evidence| W[Flag for review]
+    R --> V[Reference comparison and reporting]
+```
+
+| Engineering area | What I worked on |
+|---|---|
+| Acquisition | ROS 2 sensor messages, point-cloud and image processing |
+| Geometry | Cross-sections, slope and obstruction-related measurements |
+| Perception | Integrating semantic predictions with spatial observations |
+| Reliability | Coverage checks, reference comparisons and failure-case analysis |
+
+## Public demonstration 1 — time alignment
+
+![Synthetic timestamp alignment](../assets/sensor_alignment.png)
+
+Real sensors can have different update rates, timing offsets or missing intervals. The independent Python example matches nearby timestamps and rejects observations outside a tolerance. In this artificial sequence, 35 of 41 matches are accepted and six are rejected.
+
+## Public demonstration 2 — reliable measurement reporting
+
+![Synthetic profile completeness screening](../assets/demos/profile-coverage.svg)
+
+The example integrates a complete triangular depth profile to 0.60 m². When the observed span is reduced to 67%, the simple reporting gate withholds the area instead of returning a potentially misleading number. The gate is illustrative and cannot detect every missing interior surface.
+
+## Public demonstration 3 — sensor fusion
+
+![Synthetic variance-weighted sensor fusion](../assets/sensor_fusion.png)
+
+Two independent noisy scalar observations are combined by inverse-variance weighting, with rejected samples excluded. The synthetic fusion RMSE is 0.113 versus 0.178 for the always-available noisy sensor, in arbitrary units. The example assumes unbiased independent errors and known variances; it is not the actual RUDI estimator.
+
+**[Inspect the runnable Python code](../portfolio/sensor_quality.py)** · [Tests](../tests/test_demos.py) · [Synthetic metrics](../assets/demo_results.json)
 
 ## Engineering lessons
 
-- Multiple sensors do not automatically improve accuracy: timing, calibration and measurement quality must be considered.
-- A valid numerical result can still be physically misleading when important surfaces have not been observed.
-- Report failure cases and limitations alongside performance measurements rather than silently accepting every result.
+- A reported number is not necessarily a trustworthy physical measurement.
+- Calibration, time alignment and data completeness matter as much as the model.
+- Explicit failure states and reference-based validation are essential when deploying AI in engineering workflows.
 
-## Public example
-
-[`portfolio/sensor_quality.py`](../portfolio/sensor_quality.py) implements nearest-timestamp matching with a tolerance, inverse-variance fusion of independent scalar observations and simple profile integration with a span-based acceptance gate. The examples use invented data and standard mathematical operations. They do not implement the private research system's complete sensor fusion, segmentation or measurement-quality methods.
-
-**Illustrative results:** 35 of 41 synthetic timestamps match within tolerance, the complete triangular profile integrates to 0.60 m², and a truncated profile with 67% span is withheld. A variance-weighted scalar estimate has RMSE 0.113 versus 0.178 for the always-available noisy sensor on the same synthetic reference times. These values are not field results. The scalar example assumes independent unbiased noise and known variances; the simple span gate does not detect every internal coverage gap.
-
-[Return to portfolio](../README.md)
+[← Return to portfolio](../README.md)

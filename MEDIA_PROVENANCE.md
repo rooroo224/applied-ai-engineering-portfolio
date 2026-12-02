@@ -1,9 +1,20 @@
-# Media provenance
+# Media provenance and usage
 
-Selected illustrations are separate from runnable synthetic examples. They do not constitute a release of underlying datasets, methods or research code.
+The curated visuals in `assets/research/` complement the independently prepared, AI-assisted public code examples. They do not release the original datasets, methods or research implementations. The synthetic figures in `assets/demos/` and the original demo plots use artificial inputs. No field accuracy claim follows from them.
 
-- `rgb-thermal.jpg`: Mirlach and colleagues, [R-LiViT](https://doi.org/10.5281/zenodo.16356714), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped, reduced and identifying regions obscured.
-- `geospatial-context.jpg`: [Geobasis NRW](https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/hoehenmodelle/3d-messdaten), [Datenlizenz Deutschland – Zero 2.0](https://www.govdata.de/dl-de/zero-2-0). Separately cropped static research views.
-- Other research visuals: selected smartphone-road-geometry project illustrations, including workshop trolley photograph, calibration crops, LiDAR projections and rendered point-cloud views. No additional reuse permission for institutional research material is granted here.
+| Asset | Provenance and context |
+|---|---|
+| `rgb-thermal.jpg` | Mirlach and colleagues, [R-LiViT dataset](https://doi.org/10.5281/zenodo.16356714), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cropped, reduced and identifying regions obscured. |
+| `geospatial-context.jpg` | [Geobasis NRW](https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/hoehenmodelle/3d-messdaten), [Datenlizenz Deutschland – Zero 2.0](https://www.govdata.de/dl-de/zero-2-0). Separately cropped static research views. |
+| `road-reconstruction.webp` | Selected qualitative road point-cloud visualization from the ongoing smartphone reconstruction research. |
+| `phone-and-reconstruction.gif` | Curated video/point-cloud preview from the smartphone research README, with identifying regions in the phone preview obscured. |
+| `trolley-assembly.webp` | Workshop photograph of the research acquisition trolley. |
+| `calibration-board.webp` | Cropped checkerboard observations and projected LiDAR returns. |
+| `lidar-projection.webp` | Foreground camera crops with measured LiDAR projections. |
+| `observed-rgb-lidar.gif` | Rendered rotation of measured camera-coloured LiDAR returns. |
+| RUDI official project photograph (external link) | [BMV / mFUND project profile](https://www.bmv.de/SharedDocs/DE/Artikel/mFUND/Projekte/rudi.html), image credited to ISAC. The photo is referenced, not copied into this repository. |
+| Supplemental synthetic charts and animation | `assets/demos/`, generated from the public synthetic scenarios; optional generator at [tools/build_gallery.mjs](tools/build_gallery.mjs). |
 
-The Apache 2.0 license applies to the demonstration code, not third-party imagery or separately attributed research visuals. All original rights and terms remain applicable.
+The Apache 2.0 license covers the independently prepared public demonstration code, not third-party source imagery or separately attributed institutional research visuals. All original rights and license terms remain applicable. No blanket redistribution permission is granted for research material.
+
+Noncommercial-licensed thermal sequence overlays, raw sensor recordings, unpublished comparative results, model weights, vehicle identity information and private source code are excluded.

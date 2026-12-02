@@ -1,23 +1,69 @@
-# Smartphone Road Geometry – Metric 3D reconstruction
+# Smartphone Road Geometry — Metric 3D reconstruction
 
-## Research problem
+[← Portfolio](../README.md) · [RUDI](rudi.md) · [AutoDetect](autodetect.md)
 
-Low-cost road mapping is attractive, but a visually plausible 3D reconstruction may have incorrect scale, surface geometry or orientation. This project investigates whether smartphone observations can support physically meaningful road measurements and whether data-driven geometric correction improves them.
+**3D computer vision · LiDAR reference mapping · Calibration · Sensor fusion · Geometric learning**
 
-## Technical work
+A visually convincing 3D reconstruction may still have the wrong physical scale, surface geometry or orientation. This ongoing project investigates engineering-scale road measurements from low-cost smartphone observations and learning-based refinement.
 
-My work includes smartphone data acquisition, terrestrial LiDAR reference mapping, sensor calibration and alignment, evaluation of 3D reconstruction methods, metric scale recovery and experiments with geometric correction and learned refinement. The research distinguishes phone-only inference from a separate configuration using public geospatial information. Terrestrial reference scans support development and evaluation, not the intended phone-only deployment.
+![Smartphone-derived reconstructed road scene](../assets/research/road-reconstruction.webp)
+
+> **Public research overview:** the photographs, point-cloud views and animations are selected qualitative illustrations. They do not contain raw scans, trained weights or unpublished quantitative evaluation. The separate runnable demo uses artificial paired points and does not implement the private reconstruction or refinement system.
+
+## From video to 3D geometry
+
+![Phone video preview and corresponding saved reconstructed scene](../assets/research/phone-and-reconstruction.gif)
+
+*Curated phone video and reconstructed point-cloud preview from the research README. Identifying regions in the phone preview are obscured. Dark gaps indicate missing or filtered observations. This visual does not establish metric accuracy.*
+
+## Data acquisition and calibration
+
+| Acquisition platform | Calibration |
+| :---: | :---: |
+| <img src="../assets/research/trolley-assembly.webp" width="270" alt="Workshop photograph of sensor trolley"> | <img src="../assets/research/calibration-board.webp" width="460" alt="Cropped checkerboard observations with LiDAR projections"> |
+| Trolley platform used for sensor integration | Checkerboard observations used to constrain the camera–LiDAR relationship |
+
+![Measured LiDAR points projected into phone images](../assets/research/lidar-projection.webp)
+
+*Selected foreground crops illustrating the projection of measured LiDAR returns into original phone images.*
+
+The field setup combines smartphone images, phone GNSS/IMU and independent terrestrial LiDAR reference acquisition. My work includes data acquisition, synchronization and calibration, 3D reconstruction, metric placement, reference comparison and geometric refinement experiments.
+
+## Colourized reference point cloud
+
+![Rotating view of camera-coloured terrestrial LiDAR returns](../assets/research/observed-rgb-lidar.gif)
+
+*Geometry comes from measured terrestrial LiDAR returns; colour comes from the phone imagery. The GIF is a rendered qualitative view, not a raw point-cloud dataset.*
+
+## Architecture — development versus deployment
+
+```mermaid
+flowchart TD
+    A[Phone images and motion data] --> B[Initial 3D reconstruction]
+    B --> C[Metric placement]
+    C --> D[Geometric refinement]
+    D --> E[Road surface and profile estimates]
+    P[Optional public geospatial layers] -. separate configuration .-> C
+    F[Independent terrestrial LiDAR scans] --> G[Development and reference evaluation]
+    E --> G
+```
+
+Independent reference scans support development and evaluation. They are not required at inference in the intended phone-only configuration. A separate research configuration investigates public geospatial assistance.
+
+## Public demonstration — metric alignment and held-out evaluation
+
+![Synthetic held-out metric alignment](../assets/metric_alignment.png)
+
+![Synthetic held-out error comparison on a logarithmic scale](../assets/demos/metric-error.svg)
+
+The example estimates scale, rotation and translation from 24 noisy synthetic correspondences using a conventional SVD-based similarity transform. It evaluates the estimated transformation on 56 other points. The held-out 3D RMSE is 7.8 mm in this artificial problem, versus 4.687 m under the intentionally misaligned identity assumption. These numbers **are not smartphone mapping accuracy**.
+
+**[Inspect the runnable Python code](../portfolio/metric_alignment.py)** · [Tests](../tests/test_demos.py) · [Synthetic metrics](../assets/demo_results.json)
 
 ## Engineering lessons
 
-- Separate the accuracy of metric placement from the accuracy of the reconstructed surface.
-- Preserve the distinction between development reference data and inputs available at deployment.
-- Fit methods on development observations and evaluate on reserved observations; a visually attractive cloud is not a substitute for error analysis.
+- Global metric placement and local surface accuracy must be evaluated separately.
+- A visually plausible point cloud does not prove that physical distances are correct.
+- Reference information used for development must be kept separate from deployment inputs and reserved evaluation observations.
 
-## Public example
-
-[`portfolio/metric_alignment.py`](../portfolio/metric_alignment.py) demonstrates a conventional least-squares 3D similarity transform using singular value decomposition. It fits scale, proper rotation and translation to synthetic paired control points, then evaluates the estimated transformation on held-out points. It requires known correspondences and a nondegenerate spatial configuration; it is not a complete reconstruction, calibration, registration or learning pipeline.
-
-The artificial experiment has known scale, rotation and translation and relatively small control-point noise. Its error statistics demonstrate the behaviour of the example only and must not be interpreted as smartphone mapping performance in the real world.
-
-[Return to portfolio](../README.md)
+[← Return to portfolio](../README.md)
