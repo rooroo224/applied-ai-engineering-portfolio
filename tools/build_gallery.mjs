@@ -2,6 +2,7 @@
 // All values are synthetic and match the public demo scenario; no private data is used.
 import {mkdirSync,writeFileSync} from "node:fs";
 import {dirname} from "node:path";
+import {rudiVisuals} from "./rudi_visuals.mjs";
 function gallery() {
   const bg="#ffffff", ink="#20303b", grid="#e3e8ec", blue="#176b91", green="#177f72", amber="#d18022";
   const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -9,18 +10,9 @@ function gallery() {
   const T=(x,y,s,size=13,extra="")=>`<text x="${x}" y="${y}" font-size="${size}" ${extra}>${esc(s)}</text>`;
   const L=(x1,y1,x2,y2,c=grid,w=1,extra="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
   const path=(p,c,w=3,extra="")=>`<polyline points="${p.map(q=>q.map(v=>v.toFixed(2)).join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${extra}/>`;
-  let s=header("Coverage-aware reporting","Independent synthetic example • not a field measurement");
-  const X=x=>85+(x+1)*335,Y=d=>305-d*330, pts=Array.from({length:101},(_,i)=>[-1+i*.02,Math.max(0,.6*(1-Math.abs(-1+i*.02)))]);
-  for(let d=0;d<=.60001;d+=.2){s+=L(85,Y(d),755,Y(d))+T(72,Y(d)+4,d.toFixed(1),12,'text-anchor="end"');}
-  for(let x=-1;x<=1.00001;x+=.5){s+=L(X(x),107,X(x),305)+T(X(x),325,x.toFixed(1),12,'text-anchor="middle"');}
-  s+=`<polygon points="${[ [X(-1),Y(0)],...pts.map(([x,d])=>[X(x),Y(d)]),[X(1),Y(0)]].map(p=>p.join(",")).join(" ")}" fill="#dcecf4"/>`;
-  s+=`<rect x="${X(-1)}" y="107" width="${X(-.34)-X(-1)}" height="198" fill="#f3d9b4" opacity=".65"/>`;
-  s+=path(pts.map(([x,d])=>[X(x),Y(d)]),blue,3)+path(pts.filter(([x])=>x>=-.35).map(([x,d])=>[X(x),Y(d)]),green,4,'stroke-dasharray="7 5"');
-  s+=L(X(-.34),107,X(-.34),305,amber,2,'stroke-dasharray="5 5"')+L(85,305,755,305,ink)+L(85,107,85,305,ink);
-  s+=T(420,349,"Lateral position (m)",13,'text-anchor="middle"')+T(24,206,"Depth (m)",13,'transform="rotate(-90 24 206)" text-anchor="middle"');
-  s+=T(111,93,"Missing bank-side observations",13,'fill="#a65c13"')+T(472,93,"Full profile: 0.60 m²",14,'font-weight="bold" fill="#176b91"');
-  s+=T(420,379,"67% observed span: measurement withheld by the illustrative gate",14,'text-anchor="middle" font-weight="bold" fill="#177f72"')+"</g></svg>";
-  const profile=s;
+  let s;
+  const rudi = rudiVisuals();
+
   const rect=(cx,cy,a)=>[[-2,-1],[2,-1],[2,1],[-2,1]].map(([x,y])=>[cx+x*Math.cos(a)-y*Math.sin(a),cy+x*Math.sin(a)+y*Math.cos(a)]);
   const edges=p=>p.map((a,i)=>[a,p[(i+1)%p.length]]);
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1];
@@ -64,6 +56,6 @@ function gallery() {
     for(let i=0;i<codes.length;i+=255){const a=codes.slice(i,i+255);bytes.push(a.length,...a);}bytes.push(0);
   }
   bytes.push(0x3b);
-  return {"assets/demos/profile-coverage.svg":profile,"assets/demos/clearance-sweep.svg":sweep,"assets/demos/metric-error.svg":alignment,"assets/demos/vehicle-orientation.gif":Uint8Array.from(bytes)};
+  return {...rudi,"assets/demos/clearance-sweep.svg":sweep,"assets/demos/metric-error.svg":alignment,"assets/demos/vehicle-orientation.gif":Uint8Array.from(bytes)};
 }
 for (const [path, content] of Object.entries(gallery())) { mkdirSync(dirname(path), {recursive:true}); writeFileSync(path, content); }

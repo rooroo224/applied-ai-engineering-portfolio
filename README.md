@@ -16,7 +16,7 @@ I develop machine learning and engineering software that turns complex observati
 
 | [01 · RUDI](projects/rudi.md) | [02 · AutoDetect](projects/autodetect.md) | [03 · Smartphone Road Geometry](projects/smartphone-road-geometry.md) |
 | :---: | :---: | :---: |
-| [![Sensor quality illustration](assets/demos/profile-coverage.svg)](projects/rudi.md) | [![RGB and thermal imagery](assets/research/rgb-thermal.jpg)](projects/autodetect.md) | [![Rotating measured LiDAR point cloud](assets/research/observed-rgb-lidar.gif)](projects/smartphone-road-geometry.md) |
+| [![Conceptual robotic ditch inspection](assets/demos/rudi-inspection.svg)](projects/rudi.md) | [![RGB and thermal imagery](assets/research/rgb-thermal.jpg)](projects/autodetect.md) | [![Rotating measured LiDAR point cloud](assets/research/observed-rgb-lidar.gif)](projects/smartphone-road-geometry.md) |
 | Multisensor infrastructure inspection | Thermal/RGB perception and vehicle geometry | Metric 3D reconstruction and reference mapping |
 | Sensor fusion · ROS 2 · measurement quality | Computer vision · tracking · geometry | Calibration · point clouds · SLAM · refinement |
 | [Project gallery & technical work](projects/rudi.md) | [Project gallery & technical work](projects/autodetect.md) | [Project gallery & technical work](projects/smartphone-road-geometry.md) |
@@ -27,7 +27,9 @@ The research combines a mobile robot, LiDAR, camera and positioning sensors to e
 
 [Official RUDI project profile and robot photograph (Federal Ministry of Transport, mFUND)](https://www.bmv.de/SharedDocs/DE/Artikel/mFUND/Projekte/rudi.html) · [Published dataset catalogue entry (GovData)](https://data.gov.de/suche/daten/automated-roadside-drainage-ditch-inspection-indicators-rwth-aachen)
 
-![Synthetic sensor time alignment](assets/sensor_alignment.png)
+![Synthetic point-cloud perception and cross-section measurement illustration](assets/demos/rudi-perception.svg)
+
+*Original conceptual illustration with simulated point samples; not a measured research scan.*
 
 [Full project page, architecture and validation examples](projects/rudi.md) · [Runnable Python example](portfolio/sensor_quality.py)
 

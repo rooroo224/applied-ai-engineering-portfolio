@@ -8,6 +8,10 @@ Manual roadside drainage inspection is labor-intensive and provides limited spat
 
 > **Public project overview:** this page describes my engineering contribution at a high level. The complete institutional research implementation and unpublished experiments remain private. All numerical plots labelled synthetic are independent portfolio examples, not measured RUDI results.
 
+![Conceptual illustration of roadside ditch inspection with a mobile robot and LiDAR cross-section](../assets/demos/rudi-inspection.svg)
+
+*Original conceptual illustration; not a photograph or measured scan.*
+
 ## Real research context
 
 The completed mFUND project (08/2024–01/2026) is publicly documented by Germany's Federal Ministry of Transport. The official page includes an ISAC photograph of the mobile inspection robot and a description of its LiDAR/camera workflow.
@@ -38,6 +42,12 @@ flowchart TD
 | Perception | Integrating semantic predictions with spatial observations |
 | Reliability | Coverage checks, reference comparisons and failure-case analysis |
 
+## From observations to measurements
+
+![Illustrative LiDAR sampling, semantic labels and concave ditch cross-section with obstruction](../assets/demos/rudi-perception.svg)
+
+A ditch is a depression: the floor lies below the bank tops. Spatial observations and camera-derived labels help identify the banks, floor and potential obstructions. Local cross-sections support geometric quantities, while observation-quality checks determine whether a number should be reported. The illustrations are synthetic, not recorded RUDI data or the production algorithm.
+
 ## Public demonstration 1 — time alignment
 
 ![Synthetic timestamp alignment](../assets/sensor_alignment.png)
@@ -48,7 +58,7 @@ Real sensors can have different update rates, timing offsets or missing interval
 
 ![Synthetic profile completeness screening](../assets/demos/profile-coverage.svg)
 
-The example integrates a complete triangular depth profile to 0.60 m². When the observed span is reduced to 67%, the simple reporting gate withholds the area instead of returning a potentially misleading number. The gate is illustrative and cannot detect every missing interior surface.
+The independent numerical example integrates a 2 m wide, 0.60 m deep triangular channel to 0.60 m². Depth increases downward from the bank-top datum, so the floor is below both banks. With only 67% of the reference span observed, the illustrative 90% reporting gate withholds the area. The dashed amber line denotes the known synthetic reference, not recovered observations. This span gate cannot detect every missing interior surface.
 
 ## Public demonstration 3 — sensor fusion
 
