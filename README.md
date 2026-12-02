@@ -4,11 +4,17 @@
 
 I work at the intersection of machine learning, computer vision, sensor data processing and engineering. My research at RWTH Aachen University focuses on extracting reliable physical measurements and actionable information from real-world observations. My previous industry experience includes machine learning, predictive modelling and software development.
 
+![Smartphone-derived road point cloud](assets/research/road-reconstruction.webp)
+
+*Qualitative research visualization, not a field accuracy claim.*
+
 ## About this public repository
 
 This is a **public, deliberately sanitized demonstration portfolio** for recruiters and technical collaborators. It summarizes three research projects whose complete source code, datasets, trained models, detailed methods and unpublished experimental results are maintained separately in private repositories. Those materials are not distributed here because of ongoing publications, institutional and project-related confidentiality requirements, and data protection considerations.
 
 The diagrams are high-level summaries of the actual research directions. The runnable Python examples were independently prepared for this public portfolio with AI assistance and use only synthetic data. They illustrate selected engineering concepts; they are **not extracts from the private research code**, full research implementations, or evidence of real-world research performance. They should be evaluated as demonstrations, not as reproduction packages for the papers.
+
+Selected research images and animations complement the synthetic demonstrations. See [media provenance](MEDIA_PROVENANCE.md) for attribution and usage terms.
 
 ## Selected projects
 
@@ -53,6 +59,18 @@ flowchart LR
     E --> F[Geometric evaluation]
 ```
 
+### Research visual examples
+
+![Privacy-masked RGB and aligned thermal observation](assets/research/rgb-thermal.jpg)
+
+*R-LiViT paired observation (CC BY 4.0), cropped and privacy-masked.*
+
+![Orthophoto, airborne LiDAR and terrain](assets/research/geospatial-context.jpg)
+
+*Static geospatial reference imagery from Geobasis NRW; independent views and scales.*
+
+### Synthetic geometry example
+
 ![Synthetic oriented rectangles demonstrating changing clearance at fixed centre distance](assets/vehicle_footprints.png)
 
 The public example starts from known synthetic poses and dimensions. It illustrates how a fixed centre-to-centre distance of 4.78 m can correspond to different footprint gaps (0.50 m or 1.50 m) when orientation changes. It does not infer pose from thermal images or establish real traffic-safety accuracy.
@@ -73,6 +91,22 @@ flowchart TD
     E --> G
     P[Optional public geospatial data] -. separate configuration .-> C
 ```
+
+### Research visual examples
+
+| Acquisition platform | Calibration observations |
+| --- | --- |
+| <img src="assets/research/trolley-assembly.webp" width="240" alt="Workshop trolley"> | <img src="assets/research/calibration-board.webp" width="440" alt="Checkerboard calibration crops"> |
+
+![Camera and LiDAR projection](assets/research/lidar-projection.webp)
+
+*Measured LiDAR points projected into cropped phone images.*
+
+![Rotating camera-coloured LiDAR scan](assets/research/observed-rgb-lidar.gif)
+
+*Animated rendered view of measured terrestrial LiDAR returns, coloured using phone imagery. No raw scan or accuracy claim is supplied.*
+
+### Synthetic alignment example
 
 ![Synthetic held-out metric alignment](assets/metric_alignment.png)
 
@@ -97,7 +131,7 @@ The last command produces four figures and a machine-readable JSON summary. [Pre
 ```text
 portfolio/       Runnable, independent Python examples
 projects/        Sanitized descriptions and technical notes
-assets/          Figures and metrics generated from synthetic inputs
+assets/          Synthetic demonstration outputs and curated research visuals
 tests/           Unit tests for geometry, alignment, fusion and error handling
 ```
 
