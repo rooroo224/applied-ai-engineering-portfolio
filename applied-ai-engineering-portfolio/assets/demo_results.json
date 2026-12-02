@@ -1,0 +1,37 @@
+{
+  "note": "Synthetic demonstration results only; not research or field performance.",
+  "sensor_alignment": {
+    "reference_count": 41,
+    "accepted": 35,
+    "rejected": 6,
+    "full_profile": {
+      "span_fraction": 1.0,
+      "area_m2": 0.6,
+      "accepted": true
+    },
+    "incomplete_profile": {
+      "span_fraction": 0.6699999999999999,
+      "area_m2": null,
+      "accepted": false
+    },
+    "scalar_fusion": {
+      "sensor_a_rmse": 0.1781495143370773,
+      "sensor_b_rmse_when_available": 0.0916456415115378,
+      "fused_rmse": 0.11313185176908933,
+      "units": "arbitrary synthetic units"
+    }
+  },
+  "vehicle_footprints": {
+    "centre_distance_m": 4.775981574503821,
+    "gap_at_0_degrees_m": 0.5,
+    "gap_at_90_degrees_m": 1.5
+  },
+  "metric_alignment": {
+    "true_scale": 1.75,
+    "estimated_scale": 1.7510713653549954,
+    "control_count": 24,
+    "held_out_count": 56,
+    "identity_assumption_rmse_m": 4.687491226740343,
+    "after_rmse_m": 0.007823792472447777
+  }
+}
