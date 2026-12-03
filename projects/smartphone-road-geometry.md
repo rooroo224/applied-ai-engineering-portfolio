@@ -29,11 +29,20 @@ A visually convincing 3D reconstruction may still have the wrong physical scale,
 
 The field setup combines smartphone images, phone GNSS/IMU and independent terrestrial LiDAR reference acquisition. My work includes data acquisition, synchronization and calibration, 3D reconstruction, metric placement, reference comparison and geometric refinement experiments.
 
-## Colourized reference point cloud
+## Measured LiDAR mapping gallery
 
-![Rotating view of camera-coloured terrestrial LiDAR returns](../assets/research/observed-rgb-lidar.gif)
+| Accumulating measured LiDAR scans | Camera-coloured terrestrial LiDAR |
+| :---: | :---: |
+| ![Chronological accumulation of measured Ouster returns](../assets/research/scan-accumulation-preview.gif) | ![Rotating measured camera-coloured LiDAR returns](../assets/research/observed-rgb-lidar.gif) |
+| Condensed animation of measured scans using saved poses; plan view and sensor-local range view. | Geometry from the terrestrial scanner; colour from the phone images. |
 
-*Geometry comes from measured terrestrial LiDAR returns; colour comes from the phone imagery. The GIF is a rendered qualitative view, not a raw point-cloud dataset.*
+The scan-accumulation preview is a reduced, frame-subsampled rendition of a qualitative research animation, with the recording label and date obscured. It illustrates the reference-map acquisition workflow, not an independent accuracy result. Neither animation distributes a raw point-cloud dataset.
+
+## Public geospatial context
+
+![Classified airborne ground observations](../assets/research/airborne-ground.webp)
+
+*Public Geobasis NRW classified airborne ground returns, coloured by elevation. These contextual observations support a separate geospatial-assisted research configuration, not the phone-only inference requirement.*
 
 ## Architecture — development versus deployment
 

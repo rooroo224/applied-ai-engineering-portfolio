@@ -1,0 +1,10 @@
+{
+  "frames": 64,
+  "fps": 8,
+  "expected_detections": 192,
+  "detected": 192,
+  "matched_detections": 192,
+  "id_switches": 0,
+  "track_ids_created": 3,
+  "scope": "Clean synthetic, perfectly registered image pair; thermal intensity segmentation and greedy motion association"
+}

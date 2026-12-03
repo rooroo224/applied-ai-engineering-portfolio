@@ -1,0 +1,56 @@
+name: Research evidence and tracking demo
+on:
+  push:
+    paths:
+      - 'projects/research-evidence/**'
+      - 'tools/paired_tracking.mjs'
+      - 'assets/demos/paired-tracking*'
+      - '.github/workflows/research-evidence.yml'
+  pull_request:
+    paths:
+      - 'projects/research-evidence/**'
+      - 'tools/paired_tracking.mjs'
+      - 'assets/demos/paired-tracking*'
+      - '.github/workflows/research-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/research-evidence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: python evaluate.py
+      - run: |
+          python examples/make_papers.py
+          paper-evidence --db /tmp/demo.sqlite ingest demo-papers/cedar.pdf demo-papers/birch.pdf
+          paper-evidence --db /tmp/demo.sqlite ask "calibrated accelerometer" --json
+          paper-evidence --db /tmp/demo.sqlite compare --export /tmp/notes.md
+      - run: docker build -t paper-evidence .
+  tracking:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node tools/paired_tracking.mjs tracking-output
+          cmp assets/demos/paired-tracking.gif tracking-output/paired-tracking.gif
+          cmp assets/demos/paired-tracking-metrics.json tracking-output/metrics.json
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          ffmpeg -v error -y -i tracking-output/paired-tracking.gif -movflags +faststart -pix_fmt yuv420p tracking-output/paired-tracking.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames -of json tracking-output/paired-tracking.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paired-tracking-video
+          path: tracking-output/

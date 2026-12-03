@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-research-evidence"
+version = "0.1.0"
+description = "Local-first research PDF retrieval and evidence review"
+requires-python = ">=3.10"
+dependencies = ["pypdf>=5,<7", "flask>=3.1,<4"]
+
+[project.optional-dependencies]
+semantic = ["sentence-transformers>=3,<6"]
+
+[project.scripts]
+paper-evidence = "paper_evidence.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+paper_evidence = ["templates/*.html", "static/*.css"]
