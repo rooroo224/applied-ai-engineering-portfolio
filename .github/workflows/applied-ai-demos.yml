@@ -1,0 +1,37 @@
+name: Standalone applied AI demos
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  industrial:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/industrial-ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python train.py --out artifacts
+      - run: docker build -t industrial-risk-demo .
+      - run: |
+          docker run -d --name industrial-demo -p 127.0.0.1:8000:8000 industrial-risk-demo
+          trap 'docker logs industrial-demo; docker rm -f industrial-demo' EXIT
+          curl --retry 20 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/health
+          curl --fail http://127.0.0.1:8000/metrics
+          curl --fail -H 'Content-Type: application/json' -d '{"temperature_c":65,"vibration_mm_s":2,"current_a":10,"load_pct":60}' http://127.0.0.1:8000/predict
+  document:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/document-workflow
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - run: python evaluate.py --out evaluation.json

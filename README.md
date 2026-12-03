@@ -77,6 +77,17 @@ python -m portfolio.run_demos --out demo_outputs
 
 The demonstrations produce four figures and a [JSON metrics summary](assets/demo_results.json). Eleven unit tests cover numerical behaviour and invalid inputs. GitHub Actions runs the tests and demos. Additional synthetic gallery graphics can optionally be rebuilt with Node.js 18+: `node tools/build_gallery.mjs`.
 
+## Standalone applied AI engineering demonstrations
+
+These two AI-assisted, independently prepared projects use entirely fictional data and documents. They demonstrate software and deployment patterns rather than claiming prior professional achievements or reproducing private research.
+
+| Project | Engineering focus | Run locally |
+|---|---|---|
+| [04 · Industrial ML — equipment risk monitoring](projects/industrial-ml/README.md) | Synthetic telemetry, chronological evaluation, cost-aware decision threshold, drift screening, FastAPI, Docker and dashboard | Python / Docker |
+| [05 · Document workflow — maintenance request triage](projects/document-workflow/README.md) | Evidence-grounded structured extraction, allowlisted tool calls, deterministic routing, offline evaluation and optional live LLM | Python, no key needed for mock mode |
+
+Each project has its own dependencies, tests, reproducible evaluation and limitations. The existing research demonstrations are unchanged.
+
 ## Technical background
 
 - **AI & ML:** Python, PyTorch, scikit-learn, computer vision, semantic segmentation, predictive modelling, model evaluation and experimental design.
