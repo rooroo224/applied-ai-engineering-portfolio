@@ -16,6 +16,25 @@ Vehicle interaction analysis needs more than centre trajectories or image boundi
 
 The research explores detection, cross-modal association, camera registration, vehicle tracking, synthetic training data and evaluating reconstructed geometry. Existing research baselines and upstream software are part of the collaborative workflow and are not represented as my sole authorship.
 
+## Paired video tracking demonstration
+
+![Synchronized simulated RGB and thermal views with bounding boxes, persistent IDs and trails](../assets/demos/paired-tracking.gif)
+
+**Synthetic, independently prepared AI-assisted demo.** Both panels are rendered from the same simulated clock and scene. The thermal panel has connected-component detections calculated from its raster intensity values; a gated greedy constant-velocity tracker associates successive detections. The matched boxes and track history are overlaid on both panels because the simulated views are perfectly registered. This is not independent RGB detection, a learned detector, real video, a metric reconstruction, or the private research implementation.
+
+The renderer reports 192/192 matched synthetic vehicle observations, 0 ID switches and 3 identities over 64 frames. These are easy authored scenarios, not a tracking benchmark. Occlusion, clutter, camera registration, thermal noise and track re-identification remain untested.
+
+Rebuild the GIF and metrics (Node.js 18+); optionally convert to an H.264 MP4 with FFmpeg:
+
+```bash
+node tools/paired_tracking.mjs tracking-output
+ffmpeg -y -i tracking-output/paired-tracking.gif -movflags +faststart -pix_fmt yuv420p tracking-output/paired-tracking.mp4
+```
+
+[Renderer and tracker](../tools/paired_tracking.mjs) · [Measured synthetic counters](../assets/demos/paired-tracking-metrics.json) · [CI workflow and downloadable video artifact](../../actions/workflows/research-evidence.yml)
+
+R-LiViT's publication and [public dataset record](https://doi.org/10.5281/zenodo.16356714) describe synchronized RGB/thermal observations under CC BY 4.0. A specific sequence archive and its frame pairing/anonymization could not be retrieved and inspected in this environment. No private, noncommercial, or unverified video has been copied. A real video version requires a verified redistributable, privacy-reviewed sequence with matching frame IDs/timestamps.
+
 ## Metric scene context
 
 ![Orthophoto, airborne LiDAR and digital terrain](../assets/research/geospatial-context.jpg)

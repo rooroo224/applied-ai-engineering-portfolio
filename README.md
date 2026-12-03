@@ -10,7 +10,7 @@ I develop machine learning and engineering software that turns complex observati
 
 *Qualitative visualization from ongoing road reconstruction research.*
 
-> **Public demonstration portfolio.** The three full research repositories, original source code, raw datasets, model weights, detailed methods and unpublished results remain private because of ongoing publications, institutional obligations and data protection. Selected research illustrations are shared for technical presentation only. The runnable code in this repository consists of independently prepared, AI-assisted examples using synthetic data, not the original research implementations. [Media provenance and licensing](MEDIA_PROVENANCE.md).
+> **Public demonstration portfolio.** The three full research repositories, original source code, raw datasets, model weights, detailed methods and unpublished results remain private because of ongoing publications, institutional obligations and data protection. Selected research illustrations are shared for technical presentation only. The runnable code in this repository consists of independently prepared, AI-assisted examples using synthetic data or user-supplied documents, not the original research implementations. [Media provenance and licensing](MEDIA_PROVENANCE.md).
 
 ## Selected projects
 
@@ -42,6 +42,10 @@ Thermal and RGB observations support research into vehicle detection, motion and
 *Illustrative input pair from the public R-LiViT dataset, cropped and privacy-masked (CC BY 4.0).*
 
 [Full project page, imagery, animation and geometry experiment](projects/autodetect.md) · [Runnable Python example](portfolio/vehicle_geometry.py)
+
+[![Synthetic synchronized RGB and thermal tracking](assets/demos/paired-tracking.gif)](projects/autodetect.md#paired-video-tracking-demonstration)
+
+*Independent synthetic tracking example; simulated modalities, not research footage.*
 
 ## 03 · Smartphone Road Geometry — metric 3D reconstruction
 
@@ -79,14 +83,15 @@ The demonstrations produce four figures and a [JSON metrics summary](assets/demo
 
 ## Standalone applied AI engineering demonstrations
 
-These two AI-assisted, independently prepared projects use entirely fictional data and documents. They demonstrate software and deployment patterns rather than claiming prior professional achievements or reproducing private research.
+These three AI-assisted, independently prepared projects use entirely fictional data and documents. They demonstrate software and deployment patterns rather than claiming prior professional achievements or reproducing private research.
 
 | Project | Engineering focus | Run locally |
 |---|---|---|
 | [04 · Industrial ML — equipment risk monitoring](projects/industrial-ml/README.md) | Synthetic telemetry, chronological evaluation, cost-aware decision threshold, drift screening, FastAPI, Docker and dashboard | Python / Docker |
 | [05 · Document workflow — maintenance request triage](projects/document-workflow/README.md) | Evidence-grounded structured extraction, allowlisted tool calls, deterministic routing, offline evaluation and optional live LLM | Python, no key needed for mock mode |
+| [06 · Paper Evidence — research assistant](projects/research-evidence/README.md) | PDF ingestion, local index, hybrid retrieval, exact passage citations, comparison and optional synthesis | Installable Python package, local UI / CLI / Docker |
 
-Each project has its own dependencies, tests, reproducible evaluation and limitations. The existing research demonstrations are unchanged.
+Each project has its own dependencies, tests, reproducible evaluation and limitations. The original research methods and numerical demonstrations are preserved; AutoDetect also includes an independently generated paired-video tracking illustration.
 
 ## Technical background
 
