@@ -50,6 +50,8 @@ jobs:
           sudo apt-get install -y ffmpeg
           ffmpeg -v error -y -i tracking-output/paired-tracking.gif -movflags +faststart -pix_fmt yuv420p tracking-output/paired-tracking.mp4
           ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames -of json tracking-output/paired-tracking.mp4
+      # Temporary transport of the independently generated MP4 for committing a permanent preview.
+      - run: base64 -w 120 tracking-output/paired-tracking.mp4 | sed 's/^/PORTFOLIO_MP4:/'
       - uses: actions/upload-artifact@v4
         with:
           name: paired-tracking-video
