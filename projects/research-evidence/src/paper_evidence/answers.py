@@ -1,7 +1,9 @@
 """Extractive offline answers; optional explicitly remote, citation-constrained synthesis."""
 import json
 import os
+import re
 import urllib.request
+from .core import tokens
 
 TOPICS = {
     "Methods": "method methodology algorithm model procedure approach",
@@ -13,6 +15,14 @@ TOPICS = {
 def ask(library, query, k=5, embedder=None, live=False, model="gpt-4o-mini"):
     hits = library.search(query,k,embedder=embedder)
     hits = [h for h in hits if library.verify(h)]
+    if embedder is None:
+        # A broad term such as "paper" or "dataset" alone should not be enough
+        # to answer a specific question with other unmatched content terms.
+        generic = set("paper papers study studies research article articles dataset datasets results result data method methods use used using model models approach compare find describe summarize explain".split())
+        informative = set(tokens(query))-generic
+        if informative:
+            required = max(1, (len(informative)+1)//2)
+            hits = [h for h in hits if len(informative & set(tokens(h.section+" "+h.quote))) >= required]
     if not hits:
         return {"query":query,"status":"insufficient_evidence","answer":"No matching indexed passages. Try a more specific query or add papers.","evidence":[]}
     result = {"query":query,"status":"retrieved_not_entailment_verified",
@@ -81,7 +91,9 @@ def live_synthesis(query,hits,model):
 
 def markdown(result):
     def safe(s):
-        return str(s).replace("\r"," ").replace("\n"," ").replace("<","&lt;").replace(">","&gt;").replace("|",r"\|")
+        plain=str(s).replace("\r"," ").replace("\n"," ").replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
+        # Prevent source-controlled Markdown links, images, HTML or emphasis.
+        return re.sub(r"([\\\[\]()*_!`|#])",r"\\\1",plain)
     if isinstance(result,list):
         lines=["# Paper comparison","", "| Paper | Category | Evidence |", "| --- | --- | --- |"]
         for d in result:

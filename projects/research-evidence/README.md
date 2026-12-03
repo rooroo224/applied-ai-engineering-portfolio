@@ -33,7 +33,7 @@ paper-evidence compare --export notes.md
 paper-evidence serve
 ```
 
-Open http://127.0.0.1:8000 for a local library, PDF upload, evidence search, comparison and export. Use your own PDFs only where you have permission to process them. The included generator creates two wholly fictional papers; no published research is redistributed. SQLite stores extracted text and document metadata (not original PDF bytes). Keep the database private; remove documents with `paper-evidence remove DIGEST` or delete the local database. SQLite deletion is not secure erasure.
+Open http://127.0.0.1:8000 for a local library, PDF upload, evidence search, comparison and export. Use your own PDFs only where you have permission to process them. The included generator creates two wholly fictional papers; no published research is redistributed. SQLite stores extracted text and document metadata (not original PDF bytes). Newly created databases use mode 0600 on POSIX. Keep the database and its directory private; remove documents with `paper-evidence remove DIGEST` or delete the local database. SQLite deletion is not secure erasure.
 
 ## Optional semantic retrieval and synthesis
 
@@ -59,7 +59,7 @@ python -m unittest discover -s tests -v
 python evaluate.py
 ```
 
-The evaluation reports Recall@3, MRR@3, exact indexed quote verification, unrelated-query abstention and comparison coverage on ten authored questions over two fictional PDFs. CI runs these assertions and a separate video renderer check. This fixture is intentionally small, and does not establish accuracy on real literature. See the [CI workflow](../../.github/workflows/research-evidence.yml) and its logs for executed results.
+The evaluation reports Recall@3, MRR@3, exact indexed quote verification, unrelated-query abstention and comparison coverage on ten authored questions over two fictional PDFs. The initial [executed CI run](https://github.com/rooroo224/applied-ai-engineering-portfolio/actions/runs/47089115095) returned Recall@3 = 1.0, MRR@3 = 1.0, 16/16 verified retrieved excerpts and 2/2 unrelated-query abstentions. CI runs these assertions and a separate video renderer check. This fixture is intentionally small, and does not establish accuracy on real literature. See the [CI workflow](https://github.com/rooroo224/applied-ai-engineering-portfolio/actions/workflows/research-evidence.yml) and its logs for executed results.
 
 ## Container
 
@@ -73,4 +73,4 @@ Designed for one trusted local user. No authentication or multi-tenant isolation
 
 ## Limitations
 
-Physical PDF page numbers are 1-based, not printed journal pagination. Headings are heuristic; two-column ordering, tables, figures, equations and scanned pages can parse poorly. Quote verification matches normalized extracted text, not the original visual page or factual correctness. Offline abstention means no lexical hits (or no gated semantic candidates), not a calibrated relevance or truth decision. Compare cards may be candidates rather than definitive findings. PDFs may be malicious; limits (20 MiB, 250 pages, 5,000 library chunks) are not a parser sandbox or decompression guarantee. Process only trusted files; use a constrained disposable environment for unfamiliar PDFs. No claims of production-grade security or scientific validation.
+Physical PDF page numbers are 1-based, not printed journal pagination. Headings are heuristic; two-column ordering, tables, figures, equations and scanned pages can parse poorly. Quote verification matches normalized extracted text, not the original visual page or factual correctness. Offline abstention uses lexical content-term overlap or gated semantic candidates; neither is a calibrated relevance or truth decision. Compare cards may be candidates rather than definitive findings. PDFs may be malicious; limits (20 MiB, 250 pages, 5,000 library chunks) are not a parser sandbox or decompression guarantee. Process only trusted files; use a constrained disposable environment for unfamiliar PDFs. No claims of production-grade security or scientific validation.

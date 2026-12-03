@@ -31,7 +31,7 @@ node tools/paired_tracking.mjs tracking-output
 ffmpeg -y -i tracking-output/paired-tracking.gif -movflags +faststart -pix_fmt yuv420p tracking-output/paired-tracking.mp4
 ```
 
-[Renderer and tracker](../tools/paired_tracking.mjs) · [Measured synthetic counters](../assets/demos/paired-tracking-metrics.json) · [CI workflow and downloadable video artifact](../../actions/workflows/research-evidence.yml)
+[Renderer and tracker](../tools/paired_tracking.mjs) · [Measured synthetic counters](../assets/demos/paired-tracking-metrics.json) · [CI workflow](https://github.com/rooroo224/applied-ai-engineering-portfolio/actions/workflows/research-evidence.yml) · [Download verified H.264 MP4 (CI artifact ZIP)](https://github.com/rooroo224/applied-ai-engineering-portfolio/actions/runs/47089115095/artifacts/15709327834) (GitHub login may be required; temporary artifact, rebuild command above)
 
 R-LiViT's publication and [public dataset record](https://doi.org/10.5281/zenodo.16356714) describe synchronized RGB/thermal observations under CC BY 4.0. A specific sequence archive and its frame pairing/anonymization could not be retrieved and inspected in this environment. No private, noncommercial, or unverified video has been copied. A real video version requires a verified redistributable, privacy-reviewed sequence with matching frame IDs/timestamps.
 

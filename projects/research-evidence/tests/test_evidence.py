@@ -1,4 +1,6 @@
 import io
+import os
+import stat
 from dataclasses import replace
 from pathlib import Path
 import re
@@ -31,6 +33,16 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(rows,[(1,"Methods","one two"),(2,"Methods","three four"),(2,"Results","five six")])
     def test_abstain(self):
         self.assertEqual(ask(self.lib,"quasar")["status"],"insufficient_evidence")
+    def test_weak_generic_overlap_abstain(self):
+        self.assertEqual(ask(self.lib,"elephants dataset")["status"],"insufficient_evidence")
+    @unittest.skipUnless(os.name=="posix","POSIX permissions")
+    def test_new_database_private_permissions(self):
+        self.assertEqual(stat.S_IMODE(self.path.stat().st_mode),0o600)
+    def test_markdown_export_disables_source_links(self):
+        result={"query":"q","answer":"a","evidence":[{"title":"t","page":1,"section":"s","id":1,"document":"hash","quote":"![pixel](https://example.invalid/x.png) <script>"}]}
+        out=markdown(result)
+        self.assertNotIn("![pixel](",out)
+        self.assertNotIn("<script>",out)
     def test_comparison(self):
         matrix=compare(self.lib)
         self.assertEqual(len(matrix),2)

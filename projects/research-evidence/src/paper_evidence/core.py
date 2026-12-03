@@ -4,6 +4,7 @@ from dataclasses import dataclass, asdict
 from hashlib import sha256
 from io import BytesIO
 import math
+import os
 from pathlib import Path
 import re
 import sqlite3
@@ -59,6 +60,14 @@ def chunk_pages(pages, size=90, overlap=18):
 class Library:
     def __init__(self, path):
         self.path = str(path)
+        # Restrict newly created local databases on POSIX. Existing files are left untouched.
+        if self.path != ":memory:":
+            try:
+                fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            except FileExistsError:
+                pass
+            else:
+                os.close(fd)
         self.conn = sqlite3.connect(self.path)
         self.conn.execute("PRAGMA foreign_keys=ON")
         self.conn.executescript("""
@@ -113,6 +122,10 @@ class Library:
         filename = Path(filename).name[:200]
         title = normalize(str((reader.metadata or {}).get("/Title") or filename))[:240] or filename
         with self.conn:
+            # Serialize bounded writes, including duplicate uploads in the local UI.
+            self.conn.execute("BEGIN IMMEDIATE")
+            if self.conn.execute("SELECT 1 FROM documents WHERE digest=?", (digest,)).fetchone():
+                return digest
             count = self.conn.execute("SELECT COUNT(*) FROM chunks").fetchone()[0]
             if count+len(chunks) > MAX_CHUNKS:
                 raise ValueError("Library full (5,000 chunks); remove documents first.")
