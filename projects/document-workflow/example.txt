@@ -1,0 +1,4 @@
+Maintenance request
+Asset: MOTOR-202
+Issue: Burning smell and sparks observed near motor housing.
+Requested action: Review by maintenance team.

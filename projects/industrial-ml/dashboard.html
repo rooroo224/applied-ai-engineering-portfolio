@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipment risk | Applied AI demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#17263a;font:16px system-ui}main{max-width:980px;margin:auto;padding:32px 20px}header{margin-bottom:24px}h1{font-size:clamp(25px,4vw,36px);margin:8px 0}small,.muted{color:#54657b}.tag{color:#245b88;font-size:12px;font-weight:700;letter-spacing:1.4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.panel{background:white;border:1px solid #dce5ef;border-radius:12px;padding:22px}h2{font-size:18px;margin:0 0 16px}label{display:block;margin:12px 0}input{display:block;width:100%;padding:10px;border:1px solid #b8c6d5;border-radius:6px;margin-top:4px}button{background:#154f77;color:white;border:0;border-radius:6px;padding:12px 18px;font:inherit;cursor:pointer}.risk{font-size:38px;font-weight:700;margin:12px 0}progress{width:100%;height:18px;accent-color:#287eac}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:#eef4f9;padding:12px;border-radius:6px}.stat b{display:block;font-size:23px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}footer{margin-top:24px;font-size:13px;color:#52637a}
+</style></head><body><main>
+<header><div class="tag">APPLIED AI · STANDALONE DEMO 04</div><h1>Equipment risk monitor</h1><p class="muted">Synthetic telemetry only · Decision support, not equipment control.</p></header>
+<div class="grid"><section class="panel"><h2>Telemetry snapshot</h2><form id="form">
+<label>Temperature (°C)<input name="temperature_c" type="number" step="any" min="-20" max="180" value="65" required></label>
+<label>Vibration (mm/s)<input name="vibration_mm_s" type="number" step="any" min="0" max="30" value="2.4" required></label>
+<label>Current (A)<input name="current_a" type="number" step="any" min="0" max="100" value="10" required></label>
+<label>Load (%)<input name="load_pct" type="number" step="any" min="0" max="100" value="60" required></label>
+<button>Evaluate snapshot</button></form></section>
+<section class="panel"><h2>Model decision</h2><div class="risk" id="risk">—</div><progress id="bar" max="1" value="0"></progress><p id="decision" aria-live="polite">Enter a snapshot to begin.</p><pre id="details"></pre></section>
+<section class="panel"><h2>Held-out evaluation</h2><div class="stats" id="stats"></div><p id="model" class="muted"></p><pre id="matrix"></pre></section></div>
+<footer>Chronological train / validation / test split. Threshold selected on validation only. Out-of-reference inputs trigger human review. <a href="/docs">API documentation</a></footer>
+</main><script>
+const el=id=>document.getElementById(id);
+async function request(url, options){const r=await fetch(url,options);if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
+el('form').addEventListener('submit',async e=>{e.preventDefault();try{
+const sample=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,Number(v)]));
+const p=await request('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(sample)});
+el('risk').textContent=(100*p.probability).toFixed(1)+'%';el('bar').value=p.probability;
+el('decision').textContent=p.decision.replaceAll('_',' ');el('details').textContent='Threshold: '+(100*p.threshold).toFixed(1)+'%\nOutside reference: '+(p.outside_reference.join(', ')||'none');
+}catch(err){el('risk').textContent='—';el('bar').value=0;el('decision').textContent=err.message;el('details').textContent='';}});
+request('/metrics').then(r=>{const m=r.test;for(const [k,v] of [['ROC AUC',m.roc_auc],['PR AUC (AP)',m.average_precision],['Brier score',m.brier],['Cost / sample',m.cost_per_sample]]){const d=document.createElement('div');d.className='stat';d.textContent=k;const b=document.createElement('b');b.textContent=v.toFixed(3);d.append(b);el('stats').append(d);}
+el('model').textContent=r.selected+' · '+m.n+' synthetic test snapshots';el('matrix').textContent=JSON.stringify(m.confusion,null,2);}).catch(e=>el('model').textContent=e.message);
+</script></body></html>
