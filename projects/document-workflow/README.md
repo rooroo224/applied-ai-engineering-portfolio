@@ -45,6 +45,10 @@ The adapter uses the standard-library HTTP client, a fixed provider endpoint, a 
 
 Ten authored synthetic cases exercise routine and urgent routing, unknown and ambiguous assets, missing evidence, case normalization and instruction-like inputs. The evaluation reports exact matches and per-field accuracy for identifier, route and tool status. Unit tests also inject invalid schema, hallucinated evidence, unknown tools, changed identifiers, multiple calls and provider failure. Run the commands above or inspect GitHub Actions for actual results. Mock fixture accuracy is not LLM accuracy; live mode is not exercised by CI.
 
+### Reference execution
+
+[GitHub Actions offline evaluation, 3 December 2026](https://github.com/rooroo224/applied-ai-engineering-portfolio/actions/runs/47085140427/job/144179059682): all 8 workflow unit tests passed; the mock matched all expected fields on 10/10 authored fixtures. This is a small implementation regression suite, not a held-out language-model benchmark.
+
 ## Boundaries
 
 This is an illustrative, local workflow, not an industrial safety system. The mock expects labeled Issue: lines. Evidence substring checks do not prove semantic correctness; prompt injection can still influence extraction or routing. The urgency keyword policy does not understand negation or context. All outcomes require human review. No document persistence, authentication, rate limiting or production audit store is included. Real deployment would require independent adversarial evaluation, privacy review and richer semantic validation.

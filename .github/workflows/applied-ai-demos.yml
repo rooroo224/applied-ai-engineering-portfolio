@@ -20,7 +20,7 @@ jobs:
       - run: |
           docker run -d --name industrial-demo -p 127.0.0.1:8000:8000 industrial-risk-demo
           trap 'docker logs industrial-demo; docker rm -f industrial-demo' EXIT
-          curl --retry 20 --retry-connrefused --retry-delay 1 --fail http://127.0.0.1:8000/health
+          curl --silent --show-error --fail --retry 30 --retry-all-errors --retry-delay 1 --max-time 3 --retry-max-time 45 http://127.0.0.1:8000/health
           curl --fail http://127.0.0.1:8000/metrics
           curl --fail -H 'Content-Type: application/json' -d '{"temperature_c":65,"vibration_mm_s":2,"current_a":10,"load_pct":60}' http://127.0.0.1:8000/predict
   document:

@@ -57,6 +57,25 @@ docker run --rm -p 127.0.0.1:8000:8000 industrial-risk-demo
 
 The seeded training command writes artifacts/metrics.json with all candidate validation scores, selected threshold, held-out scores, baseline and shift statistics. GET /metrics exposes the same report. GitHub Actions runs training, tests and a Docker HTTP smoke test. See the workflow run for actual execution status; no real-world accuracy is claimed.
 
+### Reference execution (seed 42)
+
+[GitHub Actions training log, 3 December 2026](https://github.com/rooroo224/applied-ai-engineering-portfolio/actions/runs/47085140427/job/144179059360) recorded these synthetic results for the selected logistic model:
+
+| Held-out metric | Result |
+|---|---:|
+| Test snapshots | 1,200 |
+| Positive prevalence | 29.75% |
+| ROC AUC | 0.876 |
+| Average precision | 0.768 |
+| Brier score | 0.127 |
+| Validation-selected threshold | 0.20 |
+| Cost per sample | 0.396 |
+| Always-normal baseline cost | 1.488 |
+| True positives / false negatives | 312 / 45 |
+| True negatives / false positives | 593 / 250 |
+
+The cost comparison uses the illustrative 5:1 miss-to-false-alarm ratio, before the inference-time review override. This is a reproducibility reference, not field performance.
+
 ## Boundaries
 
 Synthetic snapshots are independent, not realistic time-series or maintenance histories. The chronological split simulates a regime change, not machine-level generalization. The costs are illustrative; probability calibration and drift thresholds need validation on real data. The local service has no authentication, rate limiting, database or production monitoring and must not control equipment. Only load joblib artifacts generated locally by trusted code (pickle deserialization is unsafe for untrusted files).
