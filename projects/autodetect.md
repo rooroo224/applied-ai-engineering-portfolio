@@ -8,13 +8,15 @@ Vehicle interaction analysis needs more than centre trajectories or image boundi
 
 > **Public research overview:** selected illustrations show input modalities and scene context. Private algorithms, recordings, trained weights and unpublished comparison results are not released. The public numerical demo uses synthetic poses and dimensions.
 
-## Real multimodal imagery
+## Multimodal gallery — real observations and tracking
 
 ![RGB and aligned thermal views of the same vehicle observation](../assets/research/rgb-thermal.jpg)
 
 *An illustrative paired observation from the R-LiViT public dataset. Cropped, reduced in resolution and identifying regions obscured. Source: Mirlach and colleagues, [R-LiViT](https://doi.org/10.5281/zenodo.16356714), CC BY 4.0.*
 
 The research explores detection, cross-modal association, camera registration, vehicle tracking, synthetic training data and evaluating reconstructed geometry. Existing research baselines and upstream software are part of the collaborative workflow and are not represented as my sole authorship.
+
+The real observation above and the runnable animated demonstration below illustrate different stages of the work. The first is a licensed real input pair; the second is an independent simulation, not a result on that image or on the private traffic recordings.
 
 ## Paired video tracking demonstration
 

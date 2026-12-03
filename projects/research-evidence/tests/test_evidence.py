@@ -73,6 +73,17 @@ class EvidenceTests(unittest.TestCase):
         response=client.post("/",data={"csrf":token,"action":"ask","question":"accelerometer","export":"yes"})
         self.assertIn(b"accelerometer",response.data)
         self.assertIn("attachment",response.headers["Content-Disposition"])
+    def test_web_evidence_and_comparison_view(self):
+        client=create_app(self.path).test_client()
+        response=client.get("/")
+        token=re.search(rb'name="csrf" value="([^"]+)"',response.data).group(1).decode()
+        response=client.post("/",data={"csrf":token,"action":"ask","question":"Which paper used an accelerometer?"})
+        self.assertIn(b"calibrated accelerometer",response.data)
+        self.assertIn(b"PDF page 1",response.data)
+        response=client.post("/",data={"csrf":token,"action":"compare"})
+        self.assertIn(b"Comparison matrix",response.data)
+        self.assertIn(b"<table>",response.data)
+        self.assertIn(b"Limitations",response.data)
     def test_untrusted_markup_escaped(self):
         self.lib.ingest(pdf_bytes("Unsafe <script>",[["Methods","<script>alert(1)</script>"]]),"test.pdf")
         client=create_app(self.path).test_client()

@@ -4,6 +4,17 @@
 
 A practical workspace for students reading multiple papers: index text-based PDFs, find supporting passages with physical PDF page numbers, compare methods/data/findings/limitations and export notes. By default nothing leaves the computer, no account, model download or API key is required. This is a review aid, not a systematic-review engine or academic novelty claim.
 
+![Example research workspace showing a question, exact indexed evidence and a cross-paper comparison](../../assets/demos/paper-evidence-preview.svg)
+
+*Illustrated workflow using the exact text of the included fictional Cedar and Birch PDFs; not a screenshot or real-paper benchmark.*
+
+## What you can do
+
+- Add a local library of research PDFs and search evidence across papers.
+- Inspect exact extracted excerpts and page numbers before drawing conclusions.
+- Compare each paper's method, data, findings and limitations in a side-by-side matrix.
+- Export citations and notes without sending papers to a remote service by default.
+
 ```mermaid
 flowchart LR
   A[Local PDF] --> B[Page extraction + heading heuristics]

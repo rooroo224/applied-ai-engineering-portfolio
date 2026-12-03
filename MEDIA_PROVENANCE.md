@@ -11,6 +11,9 @@ The curated visuals in `assets/research/` complement the independently prepared,
 | `trolley-assembly.webp` | Workshop photograph of the research acquisition trolley. |
 | `calibration-board.webp` | Cropped checkerboard observations and projected LiDAR returns. |
 | `lidar-projection.webp` | Foreground camera crops with measured LiDAR projections. |
+| `scan-accumulation-preview.gif` | Condensed 12-frame, 480×270 derivative of the qualitative smartphone-project scan-accumulation animation: measured registered Ouster returns and saved poses, not raw scans. Recording label and date obscured. No accuracy claim. |
+| `airborne-ground.webp` | Classified airborne ground-return illustration from Geobasis NRW, [Datenlizenz Deutschland – Zero 2.0](https://www.govdata.de/dl-de/zero-2-0). |
+| `paper-evidence-preview.svg` | Original illustrated interface walkthrough based on exact text of the two included fictional PDF examples, not a captured screenshot or published-paper result. |
 | `observed-rgb-lidar.gif` | Rendered rotation of measured camera-coloured LiDAR returns. |
 | RUDI official project photograph (external link) | [BMV / mFUND project profile](https://www.bmv.de/SharedDocs/DE/Artikel/mFUND/Projekte/rudi.html), image credited to ISAC. The photo is referenced, not copied into this repository. |
 | `rudi-inspection.svg`, `rudi-perception.svg`, `profile-coverage.svg` | Original AI-assisted vector illustrations and synthetic numerical visualization. The robot, scene, point samples and labels are schematic, not field imagery or survey results. The coverage example uses the same artificial values as `portfolio/run_demos.py`; depth increases downward. |
